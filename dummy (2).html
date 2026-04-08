@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERN | ATTRACTION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #080808;
+            --accent: #00ffcc;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation Icons */
+        .left-nav {
+            position: fixed;
+            left: 30px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .icon-btn {
+            width: 55px;
+            height: 55px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .icon-btn:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateX(10px);
+            border-color: var(--accent);
+        }
+
+        .main-wrapper {
+            height: 450vh; /* Increased height for more content */
+        }
+
+        .sticky-box {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .hero-img-frame {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            transition: all 0.1s linear;
+            position: relative;
+        }
+
+        .hero-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: absolute;
+            left: 10%;
+            bottom: 15%;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            line-height: 1.1;
+        }
+
+        /* NEW: Image Gallery Section */
+        .gallery-section {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 5;
+            background: transparent;
+        }
+
+        .gallery-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            letter-spacing: 5px;
+            color: var(--accent);
+        }
+
+        .image-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .img-card {
+            flex: 1;
+            min-width: 250px;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .img-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .img-card:hover img {
+            transform: scale(1.4);
+
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .img-card:hover .card-overlay {
+            transform: translateY(0);
+        }
+
+        .card-overlay h3 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .card-overlay p {
+            font-size: 0.8rem;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            height: 100vh;
+            background: var(--white);
+            color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-section h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item b { display: block; margin-bottom: 10px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .hero-content { left: 5%; }
+            .image-grid { flex-direction: column; }
+            .img-card { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="left-nav">
+        <div class="icon-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="icon-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"><i class="fa-solid fa-envelope"></i></div>
+        <div class="icon-btn" onclick="alert('Transaction: Navigating to Portfolio')"><i class="fa-solid fa-grid-2"></i></div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="sticky-box">
+            <div class="hero-img-frame" id="frame">
+                <img src="https://www.eppdubai.com/images1/commercial/press-inner-viewi.webp?auto=format&fit=crop&w=1920&q=80" alt="Core Background">
+                <div class="hero-content" id="heroText">
+                    <h1>EMIRATES PRINTING PRESS</h1>
+                </div>
+            </div>
+        </div>
+
+        <section class="gallery-section">
+            <h2 class="gallery-title">Our Expertise</h2>
+            <div class="image-grid">
+                <a href="#" class="img-card">
+                    <img src="https://offsetprintingtechnology.com/wp-content/uploads/2024/09/sheetfed-offset-printing.webp?auto=format&fit=crop&w=600&q=80" alt="Strategy">
+                    <div class="card-overlay">
+                        <h3>SHEETFED</h3>
+                        <p>PRINTING IN SHEETS.</p>
+                    </div>
+                </a>
+                <a href="#" class="img-card">
+                    <img src="https://www.efi.com/wp-content/uploads/sites/2/2023/09/EFI-Reggiani-UNICA.jpg?w=482?auto=format&fit=crop&w=600&q=80" alt="Design">
+                    <div class="card-overlay">
+                        <h3>ROTARY</h3>
+                        <p>PRITNING ON WEB.</p>
+                    </div>
+                </a>
+                <a href="#" class="img-card">
+                    <img src="https://alshirawi.com/wp-content/uploads/2022/02/EMIRATES-PRINTING-PRESS-new.jpg?auto=format&fit=crop&w=600&q=80" alt="Code">
+                    <div class="card-overlay">
+                        <h3>FLEXIBLE</h3>
+                        <p>PRINTING ON FILMS.</p>
+                    </div>
+                </a>
+                <a href="#" class="img-card">
+                    <img src="https://www.eppdubai.com/images1/commercial/all-productsi.webp?auto=format&fit=crop&w=600&q=80" alt="Scale">
+                    <div class="card-overlay">
+                        <h3>PRODUCTS</h3>
+                        <p>ALL TYPE OF PRODUCTS.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="footer-section" id="contact">
+            <h2>Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <b>Office</b>
+                    <p>123 Innovation Way<br>Dubai, UAE</p>
+                </div>
+                <div class="contact-item">
+                    <b>Inquiries</b>
+                    <p>hello@arcane.io<br>+971 4 000 0000</p>
+                </div>
+                <div class="contact-item">
+                    <b>Social</b>
+                    <p>Instagram / LinkedIn</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <a href="https://www.google.com">Visit Google</a>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const frame = document.getElementById('frame');
+            const heroText = document.getElementById('heroText');
+            
+            // Calculate scroll based on the first viewport height
+            const scrollPercent = window.scrollY / window.innerHeight;
+
+            // Transition logic for the first 100vh of scroll
+            if (scrollPercent <= 1) {
+                const width = 100 - (scrollPercent * 50); 
+                const height = 100 - (scrollPercent * 40);
+                const radius = scrollPercent * 30;
+                const opacity = 1 - (scrollPercent * 1.5);
+
+                frame.style.width = width + 'vw';
+                frame.style.height = height + 'vh';
+                frame.style.borderRadius = radius + 'px';
+                
+                heroText.style.opacity = opacity;
+                heroText.style.transform = `translateY(${scrollPercent * -50}px)`;
+            } else {
+                // Persistent small frame after scrolling past hero
+                frame.style.width = '50vw';
+                frame.style.height = '60vh';
+                frame.style.borderRadius = '30px';
+                heroText.style.opacity = '0';
+            }
+        });
+    </script>
+</body>
+</html>
